@@ -1,3 +1,43 @@
+def validacao():
+  validacao = False
+
+  
+  while validacao != True:
+    frase = input("Digite a palavra(até 9 letras): ")
+    lista_caracter = []
+
+    for c in frase:
+      lista_caracter.append(c) ##adiciona no vetor
+
+    if not frase: ##se frase estiver vazia
+      validacao = False
+      print("Sua frase está vazia")
+
+    elif not frase.isalpha():
+      validacao = False
+      print("Digite apenas letras")
+
+    elif(len(lista_caracter) > 9): ## se a frase tiver mais de 9 letras
+      validacao = False
+      print("Sua frase é muito grande")
+
+    else:
+      print("Sua frase é válida!")
+      validacao = True
+      return validacao
+      
+
+  
+
+def criptografar():
+    validado = validacao()
+
+    print(validado)
+    
+
+
+
+
 while True:
   opcao = input("""
       
@@ -16,7 +56,7 @@ while True:
 
   match opcao:
     case "1":
-      print("1")
+      criptografar()
       
 
     case "2":
